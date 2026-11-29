@@ -1,60 +1,64 @@
 #pragma once
 
+#include <iostream>
+#include <algorithm>
+/*
+    Simplest version of Vector
+    
+    Heap allocated
+    Has a size & capacity; grows AND shrinks dynamically
+
+    push_back(val)
+
+    pop_back() // removes the last element
+
+    Have ability to index 
+
+*/
 template <typename T>
 class Vector
 {
 
 public:
 
-    Vector() : m_Data(nullptr), m_Size(0), m_Capacity(0)
+    // 
+    Vector() : m_data(new T[0]), m_size(0), m_capacity(5) {};
+
+    // Fills a specified number of elements w/ a 
+    Vector(const size_t& _size, const T& default_elements) : 
+            m_data(new T[_size * 2]), m_size(std::move(_size)), m_capacity(_size*2)
     {
-        // allocate 2 elements
-        grow(2);
-    };
-
-
-    ~Vector(){};
-
-    void push_back(T new_data)
-    {
-        // Check if m_Size + 1 < m_Capacity
-        if (m_Size + 1 >= m_Capacity)
-            grow(m_Capacity * 2);
-
-        // If it is, add new data to m_Size & increment size
-        m_Data[m_Size++] = new_data;
-    };
-
-    void pop_back(){};
-
-    // Define indexing into the vector
-    
-    T operator[](size_t index){
-        return m_Data[index];
+        std::fill_n(m_data, m_size, default_elements);
     }
 
-    size_t get_size(){return m_Size;}
+    // Adds element to vector
+    void push_back(const T& new_element);
+
+    // Returns the last element in vector
+    void pop_back();
+
+    size_t get_size();
+
+    size_t get_capacity();
+
+    bool empty();
+
+    T& operator[](size_t index){return m_data[index];};
+    
 
 private:
+    T* m_data;
+    // current number of elements in vector
+    size_t m_size; 
+    // max capacity of vector
+    size_t m_capacity; 
 
-    T* m_Data = nullptr;
-    size_t m_Size = 0;
-    size_t m_Capacity = 0;
+    // Increase capacity before size exceeds capacity
+    bool should_increase_capacity(size_t _size);
 
-    void grow(size_t new_capacity)
-    {
-        // Allocate memory for new data
-        T* new_Data = new T[new_capacity];
+    // Reduce capacity of vector when size reaches 1/3 of capacity
+    bool should_reduce_capacity(size_t _size);
 
-        // move data from old block to new block
-        for (size_t i = 0; i < m_Size; i++)
-            new_Data[i] = std::move(m_Data[i]);
-
-        // delete old block
-        delete[] m_Data;
-
-        // update m_Data & capacity
-        m_Data = new_Data;
-        m_Capacity = new_capacity;
-    };
+    void grow();
+    void shrink();
 };
