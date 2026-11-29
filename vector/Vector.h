@@ -26,6 +26,8 @@ public:
     // Fills a specified number of elements w/ default elements
     Vector(size_t _size, const T& default_elements);
 
+    ~Vector();
+
     // Adds element to vector
     void push_back(const T& new_element);
 
