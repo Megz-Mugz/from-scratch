@@ -1,7 +1,6 @@
 #pragma once
 
-#include <iostream>
-#include <algorithm>
+#include <cstddef>
 /*
     Simplest version of Vector
     
@@ -21,15 +20,11 @@ class Vector
 
 public:
 
-    // 
-    Vector() : m_data(new T[0]), m_size(0), m_capacity(5) {};
+    // Start with initial capacity of 5
+    Vector();
 
-    // Fills a specified number of elements w/ a 
-    Vector(const size_t& _size, const T& default_elements) : 
-            m_data(new T[_size * 2]), m_size(std::move(_size)), m_capacity(_size*2)
-    {
-        std::fill_n(m_data, m_size, default_elements);
-    }
+    // Fills a specified number of elements w/ default elements
+    Vector(size_t _size, const T& default_elements);
 
     // Adds element to vector
     void push_back(const T& new_element);
@@ -43,7 +38,7 @@ public:
 
     bool empty();
 
-    T& operator[](size_t index){return m_data[index];};
+    T& operator[](size_t index);
     
 
 private:
@@ -54,11 +49,13 @@ private:
     size_t m_capacity; 
 
     // Increase capacity before size exceeds capacity
-    bool should_increase_capacity(size_t _size);
+    bool should_increase_capacity();
 
     // Reduce capacity of vector when size reaches 1/3 of capacity
-    bool should_reduce_capacity(size_t _size);
+    bool should_reduce_capacity();
 
     void grow();
     void shrink();
 };
+
+#include "Vector.tpp"
